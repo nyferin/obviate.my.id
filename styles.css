@@ -1,7 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1:100..1000&display=swap');
 
 
-@import url('https://fonts.googleapis.com/css2?family=Pliant:ital,wdth,wght@0,100..125,100..900;1,100..125,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pliant:ital,wdth,wght@0,100..125,100..900;1:100..125,100..900&display=swap');
+
+
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(landing-logo) {
+  animation: transition-fade-out 450ms ease-out 0ms both;
+}
+
+::view-transition-old(landing-verse) {
+  animation: transition-fade-out 450ms ease-out 450ms both;
+}
+
+::view-transition-old(landing-blog) {
+  animation: transition-fade-out 450ms ease-out 900ms both;
+}
+
+::view-transition-group(obviate-title),
+::view-transition-group(about-label) {
+  animation-duration: 900ms;
+  animation-delay: 1350ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-new(about-header-border) {
+  animation: transition-fade-in 350ms ease-in 2250ms both;
+}
+
+::view-transition-new(about-content) {
+  animation: transition-fade-in 700ms ease-out 2600ms both;
+}
+
+@keyframes transition-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes transition-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(landing-logo),
+  ::view-transition-old(landing-verse),
+  ::view-transition-old(landing-blog),
+  ::view-transition-group(obviate-title),
+  ::view-transition-group(about-label),
+  ::view-transition-new(about-header-border),
+  ::view-transition-new(about-content) {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
 
 
 
@@ -371,6 +437,7 @@ body {
 .landing-verse {
   grid-column: 2 / 5;
   grid-row: 5 / 7;
+  view-transition-name: landing-verse;
 }
 
 .landing-nav {
@@ -383,6 +450,7 @@ body {
   width: 53rem;
   transform: translateX(0);
   z-index: -1;
+  view-transition-name: landing-logo;
 }
 
 .title-obviate {
@@ -403,6 +471,9 @@ body {
   letter-spacing: 0.6rem;
   text-decoration: none;
   transition: all 0.25s ease;
+}
+.title-link {
+  view-transition-name: obviate-title;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -435,6 +506,9 @@ body {
 
 .nav-item {
   width: 15rem;
+}
+.nav-item--blog {
+  view-transition-name: landing-blog;
 }
 
 .nav-button {
@@ -643,6 +717,7 @@ html.about-dialog-open {
 .about-main {
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
+  view-transition-name: about-content;
 }
 
 .about-header {
@@ -657,8 +732,19 @@ html.about-dialog-open {
   height: var(--about-header-height);
   margin: 0 auto;
   padding: 1.75rem 0;
-  border-bottom: 1px solid rgba(253, 240, 234, 0.24);
+  border-bottom: 0;
   background: transparent;
+}
+
+.about-header-border {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(253, 240, 234, 0.24);
+  pointer-events: none;
+  view-transition-name: about-header-border;
 }
 
 .about-header::before {
@@ -696,6 +782,17 @@ html.about-dialog-open {
   font-size: 1.5rem;
   letter-spacing: 0.2em;
   text-decoration: none;
+  view-transition-name: obviate-title;
+}
+
+.nav-button-label,
+.about-nav-label {
+  display: inline-block;
+}
+
+.nav-button-label,
+.about-nav-label {
+  view-transition-name: about-label;
 }
 
 .about-nav {
@@ -1147,6 +1244,12 @@ html.about-dialog-open {
 
 
 
+}
+
+@media (max-width: 700px) {
+  .about-header-border {
+    display: none;
+  }
 }
 
 .not-found {
