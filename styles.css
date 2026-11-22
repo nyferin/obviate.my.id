@@ -404,8 +404,10 @@ body {
   transition: all 0.25s ease;
 }
 
-.title-link:hover {
-  text-shadow: 0 0 0.2rem #fff3e8;
+@media (hover: hover) and (pointer: fine) {
+  .title-link:hover {
+    text-shadow: 0 0 0.2rem #fff3e8;
+  }
 }
 
 .verse {
@@ -453,11 +455,13 @@ body {
   font-size: 1.3rem;
 }
 
-.nav-button:hover {
-  background: rgba(253, 240, 234, 0.08);
-  border-color: #fff3e8;
-  transform: translateY(-6px);
-  box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .nav-button:hover {
+    background: rgba(253, 240, 234, 0.08);
+    border-color: #fff3e8;
+    transform: translateY(-6px);
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.2);
+  }
 }
 
 @media (min-width: 760px) {
@@ -536,8 +540,10 @@ body {
     transition: all 0.25s ease;
   }
 
-  .title-link:hover {
-    text-shadow: 0 0 0.2rem #fff3e8;
+  @media (hover: hover) and (pointer: fine) {
+    .title-link:hover {
+      text-shadow: 0 0 0.2rem #fff3e8;
+    }
   }
 
   .verse {
@@ -585,8 +591,10 @@ body {
     font-size: 1.3rem;
   }
 
-  .nav-button:hover {
-    transform: translateX(6px);
+  @media (hover: hover) and (pointer: fine) {
+    .nav-button:hover {
+      transform: translateX(6px);
+    }
   }
 }
 
@@ -702,7 +710,12 @@ html.about-dialog-open {
   transition: opacity 0.2s ease;
 }
 
-.about-nav-link:hover,
+@media (hover: hover) and (pointer: fine) {
+  .about-nav-link:hover {
+    opacity: 1;
+  }
+}
+
 .about-nav-link--current {
   opacity: 1;
 }
@@ -760,12 +773,20 @@ html.about-dialog-open {
     transform 0.25s ease;
 }
 
-.about-card:hover,
 .about-card:focus-visible {
   border-color: #fdf0ea;
   background: rgba(253, 240, 234, 0.09);
   outline: none;
   transform: translateY(-0.35rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-card:hover {
+    border-color: #fdf0ea;
+    background: rgba(253, 240, 234, 0.09);
+    outline: none;
+    transform: translateY(-0.35rem);
+  }
 }
 
 
@@ -802,9 +823,14 @@ html.about-dialog-open {
   transition: transform 0.2s ease;
 }
 
-.about-card:hover .about-card-action span,
 .about-card:focus-visible .about-card-action span {
   transform: translate(0.2rem, -0.2rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-card:hover .about-card-action span {
+    transform: translate(0.2rem, -0.2rem);
+  }
 }
 
 .about-dialog {
@@ -1144,9 +1170,11 @@ html.about-dialog-open {
   transition: all 0.25s ease;
 }
 
-.not-found-link:hover {
-  background: rgba(253, 240, 234, 0.08);
-  border-color: #fff3e8;
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .not-found-link:hover {
+    background: rgba(253, 240, 234, 0.08);
+    border-color: #fff3e8;
+    transform: translateY(-4px);
+  }
 }
 
