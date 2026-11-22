@@ -1115,6 +1115,19 @@ html.about-dialog-open {
     margin-top: 3rem;
   }
 
+  .about-dialog-header {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    justify-content: flex-start;
+    padding: 0.5rem 1.25rem;
+    border-top: 1px solid rgba(253, 240, 234, 0.24);
+    border-bottom: 0;
+    background: #0e0c0e;
+  }
+
   .about-dialog-close {
     position: absolute;
     bottom: 1rem;
