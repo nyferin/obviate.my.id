@@ -6,7 +6,30 @@
     <title>About — OBVIATE</title>
     <meta name="description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
     <link rel="canonical" href="https://obviate.my.id/about/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3b82f6">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#111111">
+    <meta name="theme-color" content="#111111">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://obviate.my.id/about/">
+    <meta property="og:title" content="About — OBVIATE">
+    <meta property="og:description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
+    <meta property="og:image" content="https://obviate.my.id/Obviate.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://obviate.my.id/about/">
+    <meta name="twitter:title" content="About — OBVIATE">
+    <meta name="twitter:description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
+    <meta name="twitter:image" content="https://obviate.my.id/Obviate.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Pliant:ital,wdth,wght@0,100..125,100..900;1,100..125,100..900&family=IBM+Plex+Mono&family=Silkscreen&display=swap">
     <link rel="stylesheet" href="/styles.css">
+    <script src="/transition.js"></script>
     <link rel="icon" type="image/png" href="/Obviate.png">
   </head>
   <body class="about">
@@ -15,7 +38,8 @@
       <span class="about-header-border" aria-hidden="true"></span>
       <a class="about-wordmark" href="/" aria-label="OBVIATE home">OBVIATE</a>
       <nav class="about-nav" aria-label="Page navigation">
-        <a class="about-nav-link about-nav-link--current" href="/about/" aria-current="page"><span class="about-nav-label">About</span></a>
+        <a class="about-nav-link" href="/blog/"><span class="about-nav-label nav-label--blog">Blog</span></a>
+        <a class="about-nav-link about-nav-link--current" href="/about/" aria-current="page"><span class="about-nav-label nav-label--about">About</span></a>
       </nav>
     </header>
 
@@ -93,9 +117,9 @@
               <p>Want to talk about cybersecurity, collaborate on a CTF, or send me a really good meme? Feel free to reach out—unless you’re trying to sell me enterprise SaaS.</p>
               <ul>
                 <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/nyferin/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nyferin</a></li>
-                <li><strong>GitHub / X / Discord:</strong> <code>@nyferin</code></li>
+                <li><strong>GitHub / X / Discord:</strong> <button class="copy-handle" type="button" data-copy="nyferin" aria-label="Copy username nyferin"><code>@nyferin</code><span class="copy-handle-status" role="status"></span></button></li>
                 <li><strong>Mastodon:</strong> <a href="https://social.gnuweeb.org/@nyferin" target="_blank" rel="noopener noreferrer">@nyferin@social.gnuweeb.org</a></li>
-                <li><strong>Email:</strong> <a href="mailto:nyferin@proton.me" target="_blank" rel="noopener noreferrer">nyferin@proton.me</a></li>
+                <li><strong>Email:</strong> <a href="mailto:nyferin@proton.me">nyferin@proton.me</a></li>
               </ul>
             </article>
             <article class="about-dialog-page" data-section="connections">
@@ -113,16 +137,10 @@
             </article>
           </div>
         </div>
-        <footer class="about-dialog-footer" hidden>
-          <div class="about-dialog-controls" hidden>
-            <button class="about-dialog-button about-dialog-button--previous" type="button">Previous</button>
-            <p class="about-dialog-status" aria-live="polite"><span data-dialog-current>1</span> / <span data-dialog-total>1</span></p>
-            <button class="about-dialog-button about-dialog-button--next" type="button">Next</button>
-          </div>
-        </footer>
       </div>
     </dialog>
 
     <script src="/script.js" defer></script>
+    <script src="/dither.js" defer></script>
   </body>
 </html>

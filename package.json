@@ -1,0 +1,23 @@
+{
+  "name": "obviate",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev",
+    "test": "node --test scripts/"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "katex": "^0.19.1",
+    "marked": "^18.4.2",
+    "mermaid": "^12.4.1",
+    "shiki": "^4.6.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

@@ -2,12 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/Obviate.png">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OBVIATE</title>
     <meta name="title" content="OBVIATE">
     <meta name="description" content="The old has gone, the new is here!">
     <link rel="canonical" href="https://obviate.my.id/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Pliant:ital,wdth,wght@0,100..125,100..900;1,100..125,100..900&family=Silkscreen&display=swap">
     <link rel="stylesheet" href="/styles.css">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -22,22 +26,17 @@
     <meta property="og:title" content="OBVIATE">
     <meta property="og:description" content="The old has gone, the new is here!">
     <meta property="og:image" content="https://obviate.my.id/Obviate.png">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://obviate.my.id/">
-    <meta property="twitter:title" content="OBVIATE">
-    <meta property="twitter:description" content="The old has gone, the new is here!">
-    <meta property="twitter:image" content="https://obviate.my.id/Obviate.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://obviate.my.id/">
+    <meta name="twitter:title" content="OBVIATE">
+    <meta name="twitter:description" content="The old has gone, the new is here!">
+    <meta name="twitter:image" content="https://obviate.my.id/Obviate.png">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "OBVIATE",
         "url": "https://obviate.my.id",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://obviate.my.id/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "OBVIATE",
@@ -242,7 +241,7 @@
 
         <div class="landing-title">
           <h1 class="title-obviate">
-            <a class="title-link" href="#">OBVIATE</a>
+            <a class="title-link" href="/">OBVIATE</a>
           </h1>
         </div>
 
@@ -256,15 +255,16 @@
         <div class="landing-nav">
           <nav class="nav-grid" aria-label="Main navigation">
             <div class="nav-item nav-item--blog">
-              <a href="/blog/" class="nav-button">Blog</a>
+              <a href="/blog/" class="nav-button"><span class="nav-button-label nav-label--blog">Blog</span></a>
             </div>
             <div class="nav-item nav-item--about">
-              <a href="/about/" class="nav-button nav-button--about"><span class="nav-button-label">About</span></a>
+              <a href="/about/" class="nav-button nav-button--about"><span class="nav-button-label nav-label--about">About</span></a>
             </div>
           </nav>
         </div>
       </div>
     </main>
   <script src="/script.js" defer></script>
+  <script src="/dither.js" defer></script>
   </body>
 </html>

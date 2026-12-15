@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#020102" stroke="#241a17" stroke-width="4"/>
+  <g transform="translate(14 14)" fill="#fdf0ea" stroke="#fdf0ea" stroke-width="1" stroke-linejoin="round">
+    <path fill="none" stroke-width="2.6" stroke-linejoin="miter" d="m 50,40.86 -5.4,9.4 5.4,9.4 5.4,-9.4 z"/>
+    <path transform="translate(0.656 -0.659)" d="m 50.7,31.6 9.8,-1.4 -3.9,11.7 z"/>
+    <path transform="translate(-0.654 -0.657)" d="m 49.2,31.6 -9.8,-1.4 4,11.6 z"/>
+    <path d="M 50,29.3 56.7,25.5 50,0 43.2,25.5 Z"/>
+    <path d="M 50,71.1 43.2,74.8 50,99.9 56.7,74.8 Z"/>
+    <path transform="translate(0.661 0.658)" d="m 50.7,68.8 9.8,1.4 -4,-11.6 z"/>
+    <path transform="translate(-0.658 0.657)" d="m 43.4,58.7 -4,11.6 9.8,-1.5 z"/>
+    <path d="M 91.9,27.2 66.3,38.6 h 16.5 z"/>
+    <path d="m 92.1,38.7 h 7.8 l -15.6,9.9 z"/>
+    <path d="M 100,61.8 H 92.2 L 84.4,51.9 Z"/>
+    <path d="M 33.6,38.6 8.2,27.2 l 9,11.4 z"/>
+    <path d="M 7.8,38.6 H 0 l 15.6,9.9 z"/>
+    <path d="M 33.6,61.8 H 17.1 L 8.2,73.3 Z"/>
+    <path d="M 7.9,61.7 15.7,51.8 0,61.7 Z"/>
+    <path transform="translate(0.66 0)" d="m 66.857,41.5 -5.7,8 -4.561,-8.259 z"/>
+    <path transform="translate(0.655 0)" d="M 61.157,50.9 56.506,59.258 66.757,58.8 Z"/>
+    <path d="M 42.746,41.143 32.383,41.5 l 5.6,8 z"/>
+    <path d="M 38.083,50.9 42.742,59.357 32.383,58.8 Z"/>
+    <path d="m 78.9,48.6 -1.2,1.6 1.2,1.6 1.9,-1.6 z"/>
+    <path d="m 21.2,48.6 1.2,1.6 -1.2,1.6 -1.9,-1.6 z"/>
+    <path d="M 66.3,61.8 91.9,73.3 82.8,61.8 Z"/>
+  </g>
+</svg>

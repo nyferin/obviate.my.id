@@ -1,6 +1,6 @@
-document.addEventListener("contextmenu", (event) => {
-  event.preventDefault();
-});
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelector(".logo svg")?.pauseAnimations();
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const dialog = document.querySelector("#about-dialog");
@@ -21,33 +21,31 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderState();
   }
 
+  document.querySelectorAll(".copy-handle").forEach((button) => {
+    const status = button.querySelector(".copy-handle-status");
+    let timer;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        status.textContent = "Copied";
+      } catch {
+        status.textContent = "Copy failed";
+      }
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        status.textContent = "";
+      }, 1500);
+    });
+  });
+
   const cards = [...document.querySelectorAll(".about-card")];
   const pages = [...dialog.querySelectorAll(".about-dialog-page")];
   const closeButton = dialog.querySelector(".about-dialog-close");
-  const controls = dialog.querySelector(".about-dialog-controls");
-  const dialogFooter = dialog.querySelector(".about-dialog-footer");
   const dialogShell = dialog.querySelector(".about-dialog-shell");
   const dialogHeaderKicker = dialog.querySelector(".about-dialog-header-kicker");
-  const previousButton = dialog.querySelector(".about-dialog-button--previous");
-  const nextButton = dialog.querySelector(".about-dialog-button--next");
-  const currentPage = dialog.querySelector("[data-dialog-current]");
-  const totalPages = dialog.querySelector("[data-dialog-total]");
-  let activePages = [];
-  let activeIndex = 0;
   let lastTrigger;
-
-  const setPage = (index) => {
-    activeIndex = (index + activePages.length) % activePages.length;
-
-    pages.forEach((page) => {
-      page.classList.toggle("is-active", page === activePages[activeIndex]);
-    });
-
-    currentPage.textContent = String(activeIndex + 1);
-    totalPages.textContent = String(activePages.length);
-    controls.hidden = activePages.length < 2;
-    dialogFooter.hidden = activePages.length < 2;
-  };
 
   const positionTabletDialog = () => {
     if (!dialog.open || !window.matchMedia("(min-width: 701px) and (max-width: 1100px)").matches) {
@@ -71,15 +69,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   cards.forEach((card) => {
     card.addEventListener("click", () => {
-      activePages = pages.filter((page) => page.dataset.section === card.dataset.dialog);
+      const page = pages.find((item) => item.dataset.section === card.dataset.dialog);
 
-      if (!activePages.length) {
+      if (!page) {
         return;
       }
 
+      pages.forEach((item) => item.classList.toggle("is-active", item === page));
+
       lastTrigger = card;
       dialogHeaderKicker.textContent = card.dataset.dialogTitle;
-      setPage(0);
       documentElement.classList.add("about-dialog-open");
       aboutHeader?.classList.add("is-dialog-open");
       dialog.showModal();
@@ -88,21 +87,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  previousButton.addEventListener("click", () => {
-    setPage(activeIndex - 1);
-  });
-
-  nextButton.addEventListener("click", () => {
-    setPage(activeIndex + 1);
-  });
-
   closeButton.addEventListener("click", () => {
     dialog.close();
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      dialog.close();
+    if (event.target !== dialog) {
+      return;
+    }
+
+    dialog.close();
+
+    // The modal makes the bottom bar inert on phones: pass the tap on to the link under it.
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      document.elementFromPoint(event.clientX, event.clientY)?.closest(".about-header a")?.click();
     }
   });
 

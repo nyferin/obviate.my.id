@@ -1,17 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="about-document blog-document">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=/404.html">
-    <title>Redirecting — OBVIATE</title>
-    <link rel="canonical" href="https://obviate.my.id/404.html">
+    {{head}}
+    <script>
+      try {
+        var r = document.documentElement;
+        r.dataset.blogView = localStorage.getItem("blog-view") === "compact" ? "compact" : "comfy";
+        var savedTheme = localStorage.getItem("theme");
+        var theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        r.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3b82f6">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#111111">
+    <meta name="theme-color" content="#020102" id="theme-color-meta">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Pliant:ital,wdth,wght@0,100..125,100..900;1,100..125,100..900&family=IBM+Plex+Mono&family=Silkscreen&display=swap">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script src="/transition.js"></script>
   </head>
-  <body>
-    <main>
-      <p>Redirecting to the not-found page.</p>
-      <a href="/404.html" style="font-size: 0px;">Continue to the not-found page</a>
+  <body class="about blog">
+    <a class="skip-link" href="#blog-main">Skip to content</a>
+    <header class="about-header">
+      <span class="about-header-surface" aria-hidden="true"></span>
+      <span class="about-header-border" aria-hidden="true"></span>
+      <a class="about-wordmark" href="/" aria-label="OBVIATE home">OBVIATE</a>
+      <nav class="about-nav" aria-label="Page navigation">
+        <a class="about-nav-link about-nav-link--current" href="/blog/" aria-current="page"><span class="about-nav-label nav-label--blog">Blog</span></a>
+        <a class="about-nav-link" href="/about/"><span class="about-nav-label nav-label--about">About</span></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <span class="theme-toggle-label">Light</span>
+        </button>
+      </nav>
+    </header>
+    <main class="blog-main" id="blog-main">
+      <h1 class="visually-hidden">Blog</h1>
+      <div class="blog-toolbar" hidden>
+        <input class="blog-search" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
+        <div class="blog-tags" role="group" aria-label="Filter by tag"></div>
+        <button class="blog-active-filter" type="button" hidden></button>
+        <div class="blog-view" role="group" aria-label="View">
+          <button class="blog-view-button" type="button" data-view="comfy" aria-pressed="true">Comfy</button>
+          <button class="blog-view-button" type="button" data-view="compact" aria-pressed="false">Compact</button>
+        </div>
+      </div>
+      {{list}}
+      <p class="blog-no-results" hidden>No posts match. <button class="blog-clear" type="button">Clear filters</button></p>
+      <p class="visually-hidden" role="status" aria-live="polite" id="blog-status"></p>
     </main>
+    <dialog class="blog-drawer" id="blog-drawer" aria-labelledby="post-title"{{drawer-open}}>
+      <div class="blog-drawer-shell">
+        <header class="blog-drawer-header">
+          <a class="blog-drawer-close" href="/blog/" aria-label="Close post">×</a>
+          <button class="blog-drawer-step" type="button" data-step="newer" aria-label="Newer post" hidden>‹</button>
+          <button class="blog-drawer-step" type="button" data-step="older" aria-label="Older post" hidden>›</button>
+          <button class="blog-drawer-copy" type="button" hidden>Copy link</button>
+          <button class="theme-toggle theme-toggle--drawer" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+            <span class="theme-toggle-label">Light</span>
+          </button>
+          <p class="blog-drawer-status" role="status" aria-live="polite"></p>
+          <span class="blog-drawer-progress" aria-hidden="true"></span>
+        </header>
+        <div class="blog-drawer-content">{{article}}</div>
+      </div>
+    </dialog>
+    <script src="/blog.js" defer></script>
+    <script src="/dither.js" defer></script>
   </body>
 </html>
