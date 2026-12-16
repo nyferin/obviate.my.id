@@ -113,6 +113,11 @@ html[data-theme="light"] .about-header-border {
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+/* Its own transition name, so it fades in with the header instead of showing at once. */
+.about-nav .theme-toggle {
+  view-transition-name: theme-toggle;
+}
+
 .theme-toggle:focus-visible {
   outline: 2px solid var(--glow);
   outline-offset: 2px;
