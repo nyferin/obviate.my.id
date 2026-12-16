@@ -781,8 +781,17 @@ document.addEventListener("DOMContentLoaded", () => {
       mastodonFrames().forEach((frame) => {
         const id = (frame.dataset.embedId = String(++mastodonId));
         const ask = () => frame.contentWindow?.postMessage({ type: "setHeight", id }, new URL(frame.src).origin);
-        ask();
-        frame.addEventListener("load", ask);
+        // Ask again every 500 ms: an early ask can get no reply when the embed page is cached
+        const poll = (left = 20) => {
+          if (frame.dataset.sized === "1" || !frame.isConnected || left <= 0) return;
+          ask();
+          setTimeout(poll, 500, left - 1);
+        };
+        poll();
+        frame.addEventListener("load", () => {
+          delete frame.dataset.sized;
+          poll();
+        });
       });
     }
 
@@ -792,7 +801,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!d || typeof d !== "object" || d.type !== "setHeight" || !Number.isFinite(d.height) || d.height <= 0) return;
       for (const frame of mastodonFrames()) {
         if (frame.contentWindow === e.source && e.origin === new URL(frame.src).origin) {
-          frame.style.height = Math.ceil(d.height) + "px";
+          // Add the frame border: the reported height is the content height only
+          frame.style.height = Math.ceil(d.height) + frame.offsetHeight - frame.clientHeight + "px";
+          frame.dataset.sized = "1";
           return;
         }
       }

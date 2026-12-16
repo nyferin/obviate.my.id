@@ -1860,7 +1860,8 @@ html[data-theme="light"] .shiki span {
 .blog-drawer .post-embed--compact .post-embed-facade,
 .blog-drawer .post-embed--compact iframe {
   aspect-ratio: auto;
-  height: 152px;
+  /* 80px Spotify mini player plus the 1px top and bottom borders */
+  height: 82px;
 }
 
 .blog-drawer .post-embed--spotify:not(.post-embed--compact) .post-embed-facade,
@@ -1947,7 +1948,8 @@ html[data-theme="light"] .shiki span {
 
 .blog-drawer .post-embed--mastodon iframe {
   aspect-ratio: auto;
-  height: 20rem;
+  /* Start low: the embed reports at least the frame height, so it can grow but not shrink */
+  height: 160px;
 }
 
 /* Social / Gist Cards */
