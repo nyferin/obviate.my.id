@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     button.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(button.dataset.copy);
+        await navigator.clipboard.writeText(button.dataset.copyFrom ? document.querySelector(button.dataset.copyFrom).textContent : button.dataset.copy);
         status.textContent = "Copied";
       } catch {
         status.textContent = "Copy failed";
