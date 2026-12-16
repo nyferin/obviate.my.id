@@ -186,6 +186,7 @@ html[data-theme="light"] .about-header-border {
 
 .blog-tags {
   display: flex;
+  flex: 1 0 100%;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
@@ -506,6 +507,10 @@ html[data-blog-view="compact"] .post-link:focus-visible {
     width: min(100% - 2rem, 76rem);
     /* Room for the fixed bottom header */
     padding: 1.5rem 0 calc(2.5rem + var(--about-header-height));
+  }
+
+  .blog-search {
+    flex-basis: 100%;
   }
 
   .blog-view {
