@@ -1,7 +1,7 @@
 export const SITE = 'https://obviate.my.id';
 export const SITE_NAME = 'OBVIATE';
 export const SITE_DESCRIPTION = 'Writing from OBVIATE.';
-export const DEFAULT_IMAGE = `${SITE}/Obviate.png`;
+export const DEFAULT_IMAGE = `${SITE}/og.png`;
 
 export const DEFAULT_AUTHOR = {
   name: 'Anthony Febrian Aria Sena',

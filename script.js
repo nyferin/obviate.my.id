@@ -110,4 +110,12 @@ document.addEventListener("DOMContentLoaded", () => {
     dialogShell.style.removeProperty("--about-dialog-lift");
     lastTrigger?.focus();
   });
+
+  const pgpDialog = document.querySelector("#pgp-dialog");
+  document.querySelector("[data-open-pgp]")?.addEventListener("click", () => pgpDialog.showModal());
+  pgpDialog?.addEventListener("click", (event) => {
+    if (event.target === pgpDialog || event.target.closest("[data-close-pgp]")) {
+      pgpDialog.close();
+    }
+  });
 });

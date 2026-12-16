@@ -6,32 +6,37 @@
     <title>About — OBVIATE</title>
     <meta name="description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
     <link rel="canonical" href="https://obviate.my.id/about/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3b82f6">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <meta name="msapplication-TileColor" content="#111111">
-    <meta name="theme-color" content="#111111">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffcda5">
+    <meta name="msapplication-TileColor" content="#020102">
+    <meta name="theme-color" content="#020102">
     <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="OBVIATE">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://obviate.my.id/about/">
     <meta property="og:title" content="About — OBVIATE">
     <meta property="og:description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
-    <meta property="og:image" content="https://obviate.my.id/Obviate.png">
+    <meta property="og:image" content="https://obviate.my.id/about/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="About — OBVIATE">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://obviate.my.id/about/">
     <meta name="twitter:title" content="About — OBVIATE">
     <meta name="twitter:description" content="Learn about OBVIATE, a space for new creations and honest reflection.">
-    <meta name="twitter:image" content="https://obviate.my.id/Obviate.png">
+    <meta name="twitter:image" content="https://obviate.my.id/about/og.png">
+    <meta name="twitter:image:alt" content="About — OBVIATE">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Pliant:ital,wdth,wght@0,100..125,100..900;1,100..125,100..900&family=IBM+Plex+Mono&family=Silkscreen&display=swap">
     <link rel="stylesheet" href="/styles.css">
     <script src="/transition.js"></script>
-    <link rel="icon" type="image/png" href="/Obviate.png">
   </head>
   <body class="about">
     <header class="about-header">
@@ -120,17 +125,73 @@
                 <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/nyferin/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nyferin</a></li>
                 <li><strong>GitHub / X / Discord:</strong> <button class="copy-handle" type="button" data-copy="nyferin" aria-label="Copy username nyferin"><code>@nyferin</code><span class="copy-handle-status" role="status"></span></button></li>
                 <li><strong>Mastodon:</strong> <a href="https://social.gnuweeb.org/@nyferin" target="_blank" rel="noopener noreferrer">@nyferin@social.gnuweeb.org</a></li>
-                <li><strong>Email:</strong> <a href="mailto:nyferin@proton.me">nyferin@proton.me</a> / <a href="mailto:nyferin@gnuweeb.org">nyferin@gnuweeb.org</a></li>
               </ul>
-              <p class="about-dialog-heading">Security:</p>
-              <p>Encrypt mail to the addresses above with the PGP key below.</p>
+              <p class="about-dialog-heading">Contact &amp; Security:</p>
+              <div class="contact-card contact-card-row">
+                <a class="contact-card-main" href="mailto:nyferin@proton.me">
+                  <span class="contact-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></span>
+                  <span class="contact-card-text">
+                    <span class="contact-card-title">Email <span class="contact-tag">PROTON</span></span>
+                    <span class="contact-card-handle">nyferin@proton.me</span>
+                  </span>
+                </a>
+                <button class="copy-handle contact-action contact-card-copy" type="button" data-copy="nyferin@proton.me" aria-label="Copy email address nyferin@proton.me"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V5h10"/></svg><span>COPY</span><span class="copy-handle-status" role="status"></span></button>
+              </div>
+              <div class="contact-card">
+                <div class="contact-card-main">
+                  <span class="contact-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span>
+                  <span class="contact-card-text">
+                    <span class="contact-card-title">PGP Public Key <span class="contact-tag">ED25519</span></span>
+                    <span class="contact-card-handle">ed25519 [SC] · cv25519 [E] · 2026-11-22</span>
+                  </span>
+                </div>
+                <div class="fpr-box">
+                  <div class="fpr-meta"><span>FINGERPRINT</span><span>KEY ID 58CC856762718469</span></div>
+                  <div class="fpr-value">4206 78CC BE4A 86D1 EDE1<br>FD8E 58CC 8567 6271 8469</div>
+                </div>
+                <div class="uid-row"><span class="uid-tag">UID</span><span>Anthony Febrian Aria Sena &lt;nyferin@proton.me&gt;</span></div>
+                <div class="uid-row"><span class="uid-tag">UID</span><span>Anthony Febrian Aria Sena &lt;nyferin@gnuweeb.org&gt;</span></div>
+                <div class="contact-actions">
+                  <button class="copy-handle contact-action" type="button" data-copy="420678CCBE4A86D1EDE1FD8E58CC856762718469" aria-label="Copy PGP fingerprint">COPY FPR<span class="copy-handle-status" role="status"></span></button>
+                  <button class="contact-action" type="button" data-open-pgp aria-haspopup="dialog">VIEW KEY</button>
+                  <a class="contact-action" href="/pgp.asc" download="nyferin-pgp.asc">PGP.ASC</a>
+                </div>
+              </div>
+              <p>Disclosure policy: <a href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">/.well-known/security.txt</a></p>
+            </article>
+            <article class="about-dialog-page" data-section="connections">
+              <p>People, communities, and corners of the internet I vouch for (or at least hang out in)</p>
+              <p class="about-dialog-heading">Communities:</p>
               <ul>
-                <li><strong>PGP fingerprint:</strong> <button class="copy-handle" type="button" data-copy="420678CCBE4A86D1EDE1FD8E58CC856762718469" aria-label="Copy PGP fingerprint"><code>4206 78CC BE4A 86D1 EDE1  FD8E 58CC 8567 6271 8469</code><span class="copy-handle-status" role="status"></span></button></li>
-                <li><strong>Public key:</strong> <a href="/pgp.asc" download>pgp.asc</a></li>
-                <li><strong>security.txt:</strong> <a href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">/.well-known/security.txt</a></li>
+                <li><strong>Arisan SECurity</strong> (<a href="https://s.id/arisansecurity" target="_blank" rel="noopener noreferrer">s.id/arisansecurity</a>) — The local infosec community I serve and build with.</li>
+                <li><strong>IMPHNEN</strong> — Where I do my professional meme scrolling and mental health maintenance.</li>
+                <li><strong>Limitless Learning Center</strong> — Where I spent over five years doing R&amp;D, IT dev, and mentoring.</li>
               </ul>
-              <button class="copy-handle" type="button" data-copy-from="#pgp-key" aria-label="Copy PGP public key"><code>Copy key</code><span class="copy-handle-status" role="status"></span></button>
-              <pre class="pgp-key" id="pgp-key">-----BEGIN PGP PUBLIC KEY BLOCK-----
+              <p class="about-dialog-heading">Friends &amp; Cool People:</p>
+              <ul>
+                <li><strong>minzelo</strong> (<a href="https://raihanrahman.minzelo14.workers.dev/" target="_blank" rel="noopener noreferrer">raihanrahman.minzelo14.workers.dev</a>) — Professional larper and GRC to go wannabe.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="pgp-dialog" id="pgp-dialog" aria-labelledby="pgp-dialog-title">
+      <div class="pgp-dialog-shell">
+        <div class="pgp-dialog-head">
+          <div>
+            <p class="pgp-dialog-kicker">PGP // PUBLIC KEY BLOCK</p>
+            <h2 id="pgp-dialog-title">Anthony Febrian Aria Sena</h2>
+            <p class="pgp-dialog-fpr">4206 78CC BE4A 86D1 EDE1 FD8E 58CC 8567 6271 8469</p>
+          </div>
+          <button class="pgp-dialog-x" type="button" data-close-pgp aria-label="Close key"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+        <div class="pgp-dialog-cmd">
+          <code>curl -fsSL https://obviate.my.id/pgp.asc | gpg --import</code>
+          <button class="copy-handle contact-action" type="button" data-copy="curl -fsSL https://obviate.my.id/pgp.asc | gpg --import" aria-label="Copy import command">COPY<span class="copy-handle-status" role="status"></span></button>
+        </div>
+        <pre class="pgp-key" id="pgp-key">-----BEGIN PGP PUBLIC KEY BLOCK-----
 
 mDMEawJ8/xYJKwYBBAHaRw8BAQdAOCIZoksv8QqAQBGTS66zsZyZp2QrrR/nL68w
 LI4iG7O0LUFudGhvbnkgRmVicmlhbiBBcmlhIFNlbmEgPG55ZmVyaW5AcHJvdG9u
@@ -148,21 +209,9 @@ WYuZP+6F84GwOps7cm/WPBUA/A8BWsOCZ5MlWwM1LYk5N1CtY1mBX6f6/0R1S6pa
 eYMM
 =mQLv
 -----END PGP PUBLIC KEY BLOCK-----</pre>
-            </article>
-            <article class="about-dialog-page" data-section="connections">
-              <p>People, communities, and corners of the internet I vouch for (or at least hang out in)</p>
-              <p class="about-dialog-heading">Communities:</p>
-              <ul>
-                <li><strong>Arisan SECurity</strong> (<a href="https://s.id/arisansecurity" target="_blank" rel="noopener noreferrer">s.id/arisansecurity</a>) — The local infosec community I serve and build with.</li>
-                <li><strong>IMPHNEN</strong> — Where I do my professional meme scrolling and mental health maintenance.</li>
-                <li><strong>Limitless Learning Center</strong> — Where I spent over five years doing R&amp;D, IT dev, and mentoring.</li>
-              </ul>
-              <p class="about-dialog-heading">Friends &amp; Cool People:</p>
-              <ul>
-                <li><strong>minzelo</strong> (<a href="https://raihanrahman.minzelo14.workers.dev/" target="_blank" rel="noopener noreferrer">raihanrahman.minzelo14.workers.dev</a>) — Professional larper and GRC to go wannabe.</li>
-              </ul>
-            </article>
-          </div>
+        <div class="contact-actions pgp-dialog-actions">
+          <button class="copy-handle contact-action contact-action-primary" type="button" data-copy-from="#pgp-key" aria-label="Copy PGP public key">COPY KEY<span class="copy-handle-status" role="status"></span></button>
+          <button class="contact-action" type="button" data-close-pgp>CLOSE</button>
         </div>
       </div>
     </dialog>

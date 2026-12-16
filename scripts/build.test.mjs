@@ -450,3 +450,41 @@ test('build: modern outputs — ToC, series, related, OG PNG, feeds, JSON-LD, ve
   assert.equal(jsonFeed.version, 'https://jsonfeed.org/version/1.1');
   assert.equal(jsonFeed.items.length, 2);
 });
+
+test('build: site OG cards, raster icons, favicon.ico, and OG image meta tags', () => {
+  const root = makeFixture();
+  const out = path.join(root, 'dist');
+  build({ root, outDir: out });
+
+  const assertPngDims = (rel, expectedWidth, expectedHeight) => {
+    const buf = fs.readFileSync(path.join(out, rel));
+    assert.equal(buf.subarray(0, 4).toString('hex'), '89504e47', `${rel} should be PNG`);
+    assert.equal(buf.readUInt32BE(16), expectedWidth, `${rel} width`);
+    assert.equal(buf.readUInt32BE(20), expectedHeight, `${rel} height`);
+  };
+
+  assertPngDims('og.png', 1200, 630);
+  assertPngDims('Obviate.png', 1200, 630);
+  assertPngDims('about/og.png', 1200, 630);
+  assertPngDims('blog/og.png', 1200, 630);
+  assertPngDims('favicon-16x16.png', 16, 16);
+  assertPngDims('favicon-32x32.png', 32, 32);
+  assertPngDims('apple-touch-icon.png', 180, 180);
+  assertPngDims('icon-192.png', 192, 192);
+  assertPngDims('icon-512.png', 512, 512);
+
+  const ico = fs.readFileSync(path.join(out, 'favicon.ico'));
+  assert.equal(ico.readUInt16LE(0), 0);
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 2);
+
+  const blogIndex = fs.readFileSync(path.join(out, 'blog/index.html'), 'utf8');
+  assert.match(blogIndex, /<meta property="og:image:type" content="image\/png">/);
+  assert.match(blogIndex, /<meta property="og:image:width" content="1200">/);
+  assert.match(blogIndex, /<meta property="og:image:height" content="630">/);
+
+  const newPost = fs.readFileSync(path.join(out, 'blog/new-post/index.html'), 'utf8');
+  assert.match(newPost, /<meta property="og:image:type" content="image\/png">/);
+  assert.match(newPost, /<meta property="og:image:width" content="1200">/);
+  assert.match(newPost, /<meta property="og:image:height" content="630">/);
+});

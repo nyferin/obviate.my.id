@@ -13,7 +13,7 @@ import {
 } from './site-config.mjs';
 import { esc, renderMarkdown, renderMarkdownDetailed } from './markdown.mjs';
 import { inspectLocalImage } from './image-meta.mjs';
-import { generateOgPng } from './og-image.mjs';
+import { generateOgPng, generateSiteIcons, generateSiteOgPng } from './og-image.mjs';
 
 export { renderMarkdown, renderMarkdownDetailed };
 
@@ -264,7 +264,27 @@ function buildSeriesMap(posts) {
 
 // ---------- HTML & head ----------
 
-function headHtml({ title, description, url, type, image, imageAlt = '', extra = '' }) {
+function imageMimeType(href) {
+  const clean = String(href || '').split(/[?#]/)[0].toLowerCase();
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.gif')) return 'image/gif';
+  return '';
+}
+
+function headHtml({
+  title,
+  description,
+  url,
+  type,
+  image,
+  imageAlt = '',
+  imageWidth = null,
+  imageHeight = null,
+  imageType = '',
+  extra = '',
+}) {
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
@@ -278,6 +298,9 @@ function headHtml({ title, description, url, type, image, imageAlt = '', extra =
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:image" content="${esc(image)}">`,
+    imageType ? `<meta property="og:image:type" content="${esc(imageType)}">` : '',
+    imageWidth ? `<meta property="og:image:width" content="${imageWidth}">` : '',
+    imageHeight ? `<meta property="og:image:height" content="${imageHeight}">` : '',
     imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : '',
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:url" content="${esc(url)}">`,
@@ -298,7 +321,12 @@ function indexHead(posts) {
     name: `Blog — ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
     url: `${SITE}/blog/`,
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE,
+      logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
+    },
     blogPost: posts.slice(0, 10).map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,
@@ -313,6 +341,9 @@ function indexHead(posts) {
     type: 'website',
     image: `${SITE}/blog/og.png`,
     imageAlt: `${SITE_NAME} Blog`,
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageType: 'image/png',
     extra: `<script type="application/ld+json">${ld}</script>`,
   });
 }
@@ -320,6 +351,7 @@ function indexHead(posts) {
 function postHead(p) {
   const image = p.ogSrc || DEFAULT_IMAGE;
   const imageAlt = p.coverAlt || p.title;
+  const isGeneratedOg = !p.coverAbs;
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -340,7 +372,12 @@ function postHead(p) {
       name: p.authorName,
       url: p.authorUrl.startsWith('http') ? p.authorUrl : `${SITE}${p.authorUrl}`,
     },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE,
+      logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
+    },
   }).replace(/</g, '\\u003c');
 
   const articleMeta = [
@@ -361,6 +398,9 @@ function postHead(p) {
     type: 'article',
     image,
     imageAlt,
+    imageWidth: isGeneratedOg ? 1200 : (p.coverMeta?.width || null),
+    imageHeight: isGeneratedOg ? 630 : (p.coverMeta?.height || null),
+    imageType: isGeneratedOg ? 'image/png' : imageMimeType(image),
     extra: articleMeta,
   });
 }
@@ -756,6 +796,37 @@ export function build({ root, outDir, drafts = false }) {
   });
   for (const p of posts) copyTree(p.dir, path.join(outDir, 'blog', p.slug), (rel) => rel !== 'index.md');
   copyVendorAssets(outDir);
+
+  const rootFaviconPath = path.join(root, 'favicon.svg');
+  const fallbackFaviconPath = path.join(PKG_ROOT, 'favicon.svg');
+  const faviconSvg = fs.readFileSync(
+    fs.existsSync(rootFaviconPath) ? rootFaviconPath : fallbackFaviconPath,
+    'utf8',
+  );
+  const icons = generateSiteIcons(faviconSvg);
+  write(path.join(outDir, 'favicon-16x16.png'), icons.favicon16);
+  write(path.join(outDir, 'favicon-32x32.png'), icons.favicon32);
+  write(path.join(outDir, 'apple-touch-icon.png'), icons.appleTouchIcon);
+  write(path.join(outDir, 'icon-192.png'), icons.icon192);
+  write(path.join(outDir, 'icon-512.png'), icons.icon512);
+  write(path.join(outDir, 'favicon.ico'), icons.faviconIco);
+
+  const homeOg = generateSiteOgPng({
+    title: SITE_NAME,
+    subtitle: 'The old has gone, the new is here!',
+    urlLabel: 'obviate.my.id',
+  });
+  write(path.join(outDir, 'og.png'), homeOg);
+  write(path.join(outDir, 'Obviate.png'), homeOg);
+  write(
+    path.join(outDir, 'about', 'og.png'),
+    generateSiteOgPng({
+      eyebrow: 'About',
+      title: `About — ${SITE_NAME}`,
+      subtitle: 'Learn about OBVIATE, a space for new creations and honest reflection.',
+      urlLabel: 'obviate.my.id/about',
+    }),
+  );
 
   const list = listHtml(posts);
   // One pass, so text inside a post cannot trigger another placeholder.
