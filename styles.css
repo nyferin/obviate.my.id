@@ -24,7 +24,8 @@
   animation: transition-fade-out 450ms ease-out 450ms both;
 }
 
-::view-transition-old(landing-blog) {
+::view-transition-old(landing-blog),
+::view-transition-old(landing-about) {
   animation: transition-fade-out 450ms ease-out 900ms both;
 }
 
@@ -81,7 +82,8 @@ html.landing-document::view-transition-new(blog-label) {
   animation-fill-mode: both;
 }
 
-html.landing-document::view-transition-new(landing-blog) {
+html.landing-document::view-transition-new(landing-blog),
+html.landing-document::view-transition-new(landing-about) {
   animation: transition-fade-in 350ms ease-out 900ms both;
 }
 
@@ -104,6 +106,7 @@ html.landing-document::view-transition-new(landing-logo) {
   html.landing-document::view-transition-old(blog-label),
   html.landing-document::view-transition-new(blog-label),
   html.landing-document::view-transition-new(landing-blog),
+  html.landing-document::view-transition-new(landing-about),
   html.landing-document::view-transition-new(landing-verse),
   html.landing-document::view-transition-new(landing-logo) {
     animation-duration: 1ms;
@@ -139,6 +142,7 @@ html.landing-document::view-transition-new(landing-logo) {
   ::view-transition-old(landing-logo),
   ::view-transition-old(landing-verse),
   ::view-transition-old(landing-blog),
+  ::view-transition-old(landing-about),
   html.vt-from-landing::view-transition-group(obviate-title),
   html.vt-from-landing::view-transition-group(about-label),
   html.vt-from-landing::view-transition-old(obviate-title),
@@ -639,6 +643,9 @@ body {
 }
 .nav-item--blog {
   view-transition-name: landing-blog;
+}
+.nav-item--about {
+  view-transition-name: landing-about;
 }
 
 .nav-button {
