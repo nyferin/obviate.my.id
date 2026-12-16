@@ -157,7 +157,6 @@ html[data-theme="light"] .about-header-border {
   align-items: center;
   gap: 0.75rem 1rem;
   margin-bottom: 1.5rem;
-  font-family: var(--pixel-font);
   font-size: 0.875rem;
 }
 
@@ -205,6 +204,7 @@ html[data-theme="light"] .about-header-border {
   background: transparent;
   color: var(--cream);
   font: inherit;
+  font-family: var(--pixel-font);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -273,7 +273,6 @@ html[data-theme="light"] .about-header-border {
 .post-reading,
 .post-tag,
 .post-card-category {
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
@@ -523,7 +522,7 @@ html[data-blog-view="compact"] .post-link:focus-visible {
     display: block;
     margin-left: auto;
     padding: 0.5rem 0.75rem;
-    font: inherit;
+    font-size: inherit;
     line-height: 1;
   }
 
@@ -651,7 +650,6 @@ html.blog-drawer-open {
   padding: 0.5rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--ink-raised);
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
 }
 
@@ -679,6 +677,7 @@ html.blog-drawer-open {
   background: transparent;
   color: var(--cream);
   font: inherit;
+  font-family: var(--pixel-font);
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -761,7 +760,6 @@ html.blog-drawer-open {
   padding: 0.15rem 0.5rem;
   border: 1px solid var(--glow);
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -777,7 +775,6 @@ html.blog-drawer-open {
 .blog-drawer .post .post-updated,
 .blog-drawer .post .post-reading,
 .blog-drawer .post .post-words {
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   color: var(--cream-dim);
 }
@@ -860,7 +857,6 @@ html.blog-drawer-open {
   align-items: center;
   gap: 0.5rem 1rem;
   margin: 0.9rem 0 0;
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
 }
 
@@ -911,7 +907,6 @@ html.blog-drawer-open {
 .blog-drawer .post-series-heading {
   margin: 0 0 0.65rem;
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -937,7 +932,6 @@ html.blog-drawer-open {
 }
 
 .blog-drawer .post-series-num {
-  font-family: var(--pixel-font);
   font-size: 0.8em;
   color: var(--glow);
 }
@@ -972,7 +966,6 @@ html.blog-drawer-open {
 
 .blog-drawer .post-toc-toggle {
   cursor: pointer;
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1237,7 +1230,6 @@ html.blog-drawer-open {
 .blog-drawer .post-body h5,
 .blog-drawer .post-body h6 {
   margin: 1.4rem 0 0.35rem;
-  font-family: var(--pixel-font);
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1328,7 +1320,6 @@ html.blog-drawer-open {
 
 .blog-drawer .post-body thead th {
   background: var(--surface-subtle);
-  font-family: var(--pixel-font);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1339,7 +1330,6 @@ html.blog-drawer-open {
   text-decoration: none;
   padding: 0 0.18em;
   color: var(--glow);
-  font-family: var(--pixel-font);
 }
 
 .blog-drawer .post-body .footnotes {
@@ -1352,7 +1342,6 @@ html.blog-drawer-open {
 
 .blog-drawer .post-body .footnotes-heading {
   margin: 0 0 0.75rem;
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1367,7 +1356,6 @@ html.blog-drawer-open {
 .blog-drawer .post-body .footnote-backref {
   margin-left: 0.35rem;
   text-decoration: none;
-  font-family: var(--pixel-font);
 }
 
 /* Code Blocks (Shiki dual themes) */
@@ -1385,7 +1373,6 @@ html.blog-drawer-open {
   padding: 0.45rem 0.85rem;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
   color: var(--cream-dim);
 }
@@ -1504,7 +1491,6 @@ html[data-theme="light"] .shiki span {
   gap: 0.45rem;
   margin: 0 0 0.45rem;
   color: var(--callout-color);
-  font-family: var(--pixel-font);
   font-size: 0.85rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1548,7 +1534,6 @@ html[data-theme="light"] .shiki span {
 
 .blog-drawer .post-body .post-details-summary::after {
   content: "+";
-  font-family: var(--pixel-font);
   color: var(--glow);
 }
 
@@ -1660,7 +1645,6 @@ html[data-theme="light"] .shiki span {
   margin-top: auto;
   padding-top: 0.35rem;
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
 }
 
@@ -1782,7 +1766,6 @@ html[data-theme="light"] .shiki span {
   border: 1.5px solid var(--glow);
   background: var(--ink);
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.8rem;
 }
 
@@ -1792,7 +1775,6 @@ html[data-theme="light"] .shiki span {
   padding: 0.15rem 0.45rem;
   background: rgba(2, 1, 2, 0.72);
   color: #fdf0ea;
-  font-family: var(--pixel-font);
   font-size: 0.72rem;
   pointer-events: none;
 }
@@ -1985,7 +1967,6 @@ html[data-theme="light"] .shiki span {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--pixel-font);
   font-size: 0.78rem;
 }
 
@@ -2000,7 +1981,6 @@ html[data-theme="light"] .shiki span {
 }
 
 .blog-drawer .post-body .social-card-foot {
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
 }
 
@@ -2014,7 +1994,6 @@ html[data-theme="light"] .shiki span {
 
 .blog-drawer .post-body .post-chart-title {
   margin: 0 0 0.75rem;
-  font-family: var(--pixel-font);
   font-size: 0.85rem;
   color: var(--cream);
 }
@@ -2066,7 +2045,6 @@ html[data-theme="light"] .shiki span {
 .blog-drawer .post-body .post-chart-tooltip {
   min-height: 1.4rem;
   margin-top: 0.5rem;
-  font-family: var(--pixel-font);
   font-size: 0.78rem;
   color: var(--glow);
 }
@@ -2081,13 +2059,11 @@ html[data-theme="light"] .shiki span {
 }
 
 .blog-drawer .post-body .post-playground-title {
-  font-family: var(--pixel-font);
   font-size: 0.82rem;
   color: var(--cream);
 }
 
 .blog-drawer .post-body .post-playground-hint {
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
   color: var(--cream-dim);
 }
@@ -2183,7 +2159,6 @@ html[data-theme="light"] .shiki span {
 }
 
 .blog-drawer .post-body .post-poll-pct {
-  font-family: var(--pixel-font);
   font-size: 0.78rem;
   color: var(--glow);
 }
@@ -2193,7 +2168,6 @@ html[data-theme="light"] .shiki span {
   justify-content: space-between;
   align-items: center;
   margin-top: 0.65rem;
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
   color: var(--cream-dim);
 }
@@ -2202,7 +2176,6 @@ html[data-theme="light"] .shiki span {
 .blog-drawer .heading-anchor {
   margin-left: 0.5rem;
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.8em;
   text-decoration: none;
   opacity: 0;
@@ -2234,7 +2207,6 @@ html[data-theme="light"] .shiki span {
 .blog-drawer .post-footer-heading {
   margin: 0 0 0.85rem;
   color: var(--glow);
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2252,7 +2224,6 @@ html[data-theme="light"] .shiki span {
 }
 
 .blog-drawer .post-share-label {
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2337,7 +2308,6 @@ html[data-theme="light"] .shiki span {
 
 .blog-drawer .post-cta-title {
   margin: 0 0 0.2rem;
-  font-family: var(--pixel-font);
   font-size: 0.85rem;
   color: var(--glow);
 }
@@ -2380,7 +2350,6 @@ html[data-theme="light"] .shiki span {
 }
 
 .blog-drawer .post-related-meta {
-  font-family: var(--pixel-font);
   font-size: 0.75rem;
   color: var(--cream-dim);
 }
@@ -2434,7 +2403,6 @@ html[data-theme="light"] .shiki span {
 
 .blog-drawer .post-pager-label {
   color: var(--cream-dim);
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
 }
 
@@ -2497,7 +2465,6 @@ html[data-theme="light"] .shiki span {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--pixel-font);
   font-size: 0.8rem;
 }
 
@@ -2507,6 +2474,7 @@ html[data-theme="light"] .shiki span {
   background: var(--ink-raised);
   color: var(--cream);
   font: inherit;
+  font-family: var(--pixel-font);
   cursor: pointer;
 }
 
