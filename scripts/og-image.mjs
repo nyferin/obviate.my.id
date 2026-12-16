@@ -164,19 +164,22 @@ export function generateSiteOgPng({
     )
     .join('\n  ');
 
-  const cx = 915;
-  const cy = 285;
+  const cx = 920;
+  const cy = 273;
   const rings = [
-    { r: 108, stroke: '#7a604f', width: 1.4, angleDeg: -35, dotR: 4.5 },
-    { r: 146, stroke: '#4a372d', width: 1.2, angleDeg: 130, dotR: 4 },
-    { r: 184, stroke: '#4a372d', width: 1.0, angleDeg: 35, dotR: 3.5 },
+    { r: 84, width: 1.35, opacity: 0.45, angleDeg: -45, dotR: 3.8 },
+    { r: 110.5, width: 1.2, opacity: 0.4, angleDeg: 135, dotR: 3.6 },
+    { r: 134.7, width: 1.05, opacity: 0.35, angleDeg: 15, dotR: 3.4 },
+    { r: 157.1, width: 0.9, opacity: 0.3, angleDeg: -65, dotR: 3.2 },
+    { r: 177.6, width: 0.78, opacity: 0.25, angleDeg: -105, dotR: 3.0 },
+    { r: 196.1, width: 0.65, opacity: 0.2, angleDeg: -135, dotR: 2.8 },
   ];
   const orbitalSvg = rings
-    .map(({ r, stroke, width, angleDeg, dotR }) => {
+    .map(({ r, width, opacity, angleDeg, dotR }) => {
       const rad = (angleDeg * Math.PI) / 180;
       const dx = (cx + r * Math.cos(rad)).toFixed(1);
       const dy = (cy + r * Math.sin(rad)).toFixed(1);
-      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${width}"/>
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fdf0ea" stroke-opacity="${opacity}" stroke-width="${width}"/>
   <circle cx="${dx}" cy="${dy}" r="${dotR}" fill="#ffcda5"/>`;
     })
     .join('\n  ');
@@ -186,7 +189,7 @@ export function generateSiteOgPng({
   <rect x="28" y="28" width="1144" height="574" fill="#0e0c0e" stroke="#4a372d" stroke-width="2"/>
   <rect x="28" y="28" width="10" height="574" fill="#ffcda5"/>
   ${orbitalSvg}
-  ${emblemGroupSvg({ transform: `translate(${cx - 80} ${cy - 80}) scale(1.6)`, color: '#fdf0ea' })}
+  ${emblemGroupSvg({ transform: `translate(${cx - 43} ${cy - 43}) scale(0.86)`, color: '#fdf0ea' })}
   ${pillSvg}
   ${titleSvg}
   ${subtitleSvg}
