@@ -271,7 +271,7 @@ An audio file uses the same image syntax. The renderer shows audio controls for 
 
 ## URL Embeds
 
-A bare URL on its own line becomes an embed when the renderer knows the service. A blank line must come before and after the URL. The reader clicks the embed to load it.
+A bare URL on its own line becomes an embed when the renderer knows the service. A blank line must come before and after the URL. YouTube and Vimeo embeds show a play cover, and the reader clicks it to load the video. Other embeds load by themselves when they come near the viewport.
 
 The next line is a YouTube embed.
 

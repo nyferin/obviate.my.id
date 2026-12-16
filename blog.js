@@ -323,8 +323,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const stepButtons = [...dialog.querySelectorAll(".blog-drawer-step")];
     const LIST_TITLE = "Blog — OBVIATE";
     const POST_RE = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
-    const EMBED_RE = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/|open\.spotify\.com\/embed\/|codepen\.io\/[^/]+\/embed\/|codesandbox\.io\/embed\/|stackblitz\.com\/edit\/|www\.figma\.com\/embed)/;
-    const MASTODON_EMBED_RE = /^https:\/\/[^/]+\/@[A-Za-z0-9_.-]+\/\d+\/embed$/;
+    const EMBED_RE = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)/;
+    let mastodonId = 0;
+    const mastodonFrames = () => content.querySelectorAll('iframe[data-embed-kind="mastodon"]');
     const cache = new Map();
     let current = "";
     let returnFocus = null;
@@ -777,7 +778,25 @@ document.addEventListener("DOMContentLoaded", () => {
       setupIslands(slug);
       renderMermaidBlocks();
       setupGiscus();
+      mastodonFrames().forEach((frame) => {
+        const id = (frame.dataset.embedId = String(++mastodonId));
+        const ask = () => frame.contentWindow?.postMessage({ type: "setHeight", id }, new URL(frame.src).origin);
+        ask();
+        frame.addEventListener("load", ask);
+      });
     }
+
+    // Mastodon embeds report their height; accept only from our own frames
+    window.addEventListener("message", (e) => {
+      const d = e.data;
+      if (!d || typeof d !== "object" || d.type !== "setHeight" || !Number.isFinite(d.height) || d.height <= 0) return;
+      for (const frame of mastodonFrames()) {
+        if (frame.contentWindow === e.source && e.origin === new URL(frame.src).origin) {
+          frame.style.height = Math.ceil(d.height) + "px";
+          return;
+        }
+      }
+    });
 
     function render(slug, data) {
       content.replaceChildren(document.importNode(data.article, true));
@@ -994,8 +1013,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const facade = e.target.closest(".post-embed-facade");
       if (facade && plainClick(e)) {
         const src = facade.dataset.embedSrc || "";
-        const isMastodon = facade.dataset.embedKind === "mastodon" && MASTODON_EMBED_RE.test(src);
-        if (EMBED_RE.test(src) || isMastodon) {
+        if (EMBED_RE.test(src)) {
           e.preventDefault();
           const frame = document.createElement("iframe");
           frame.src = src;

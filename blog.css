@@ -133,6 +133,10 @@ html[data-theme="light"] .about-header-border {
   text-transform: none;
 }
 
+.theme-toggle--toolbar {
+  display: none;
+}
+
 .blog-main {
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
@@ -504,6 +508,18 @@ html[data-blog-view="compact"] .post-link:focus-visible {
 
   .blog-view {
     margin-left: 0;
+  }
+
+  .about-nav .theme-toggle {
+    display: none;
+  }
+
+  .theme-toggle--toolbar {
+    display: block;
+    margin-left: auto;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    line-height: 1;
   }
 
   html[data-blog-view="compact"] .post-link {
@@ -1847,6 +1863,7 @@ html[data-theme="light"] .shiki span {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
+  max-height: 80dvh;
   border: 1px solid var(--border);
   background: var(--code-bg) center / cover no-repeat;
   text-decoration: none;
@@ -1935,8 +1952,15 @@ html[data-theme="light"] .shiki span {
 .blog-drawer .post-embed iframe {
   display: block;
   width: 100%;
+  max-width: 100%;
+  max-height: 80dvh;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--border);
+}
+
+.blog-drawer .post-embed--mastodon iframe {
+  aspect-ratio: auto;
+  height: 20rem;
 }
 
 /* Social / Gist Cards */

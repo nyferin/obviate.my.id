@@ -335,6 +335,14 @@ test('markdown: audio, loop video, embeds, and interactive islands', () => {
     '',
     'https://codepen.io/team/codepen/pen/PNaGbb',
     '',
+    'https://codesandbox.io/s/abc123',
+    '',
+    'https://stackblitz.com/edit/vitejs-vite-abc',
+    '',
+    'https://www.figma.com/design/AbC123/Demo',
+    '',
+    'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M',
+    '',
     'https://gist.github.com/octocat/6cad326836d38bd3a7ae',
     '',
     'https://social.gnuweeb.org/@nyferin/123456',
@@ -361,10 +369,15 @@ test('markdown: audio, loop video, embeds, and interactive islands', () => {
   const h = renderMarkdown(md, 'p');
   assert.match(h, /class="post-figure post-figure--audio"><audio src="\/blog\/p\/ep\.mp3"/);
   assert.match(h, /class="post-video-loop" autoplay loop muted src="\/blog\/p\/clip\.mp4#loop"/);
-  assert.match(h, /post-embed--spotify post-embed--compact/);
-  assert.match(h, /post-embed--codepen/);
+  assert.match(h, /post-embed--spotify post-embed--compact"><iframe src="https:\/\/open\.spotify\.com\/embed\/track\/[^"]*" title="[^"]+" loading="lazy"/);
+  assert.match(h, /post-embed--spotify"><iframe src="https:\/\/open\.spotify\.com\/embed\/playlist\/[^"]*" title="[^"]+" loading="lazy"/);
+  assert.match(h, /post-embed--codepen"><iframe /);
+  assert.match(h, /post-embed--codesandbox"><iframe /);
+  assert.match(h, /post-embed--stackblitz"><iframe /);
+  assert.match(h, /post-embed--figma"><iframe /);
+  assert.doesNotMatch(h, /post-embed-facade/);
   assert.match(h, /post-embed--gist[\s\S]*social-card/);
-  assert.match(h, /post-embed--mastodon[\s\S]*data-embed-kind="mastodon"/);
+  assert.match(h, /post-embed--mastodon"><iframe src="[^"]*\/embed"[^>]*data-embed-kind="mastodon"/);
   assert.match(h, /data-island="chart"[\s\S]*<svg/);
   assert.match(h, /data-island="playground" data-title="Demo"/);
   assert.match(h, /data-island="poll"[\s\S]*Best editor\?/);

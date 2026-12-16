@@ -125,7 +125,7 @@ export function embedInfo(href) {
     return {
       kind: 'spotify',
       label: `Spotify ${parts[0]}`,
-      action: `Load Spotify ${parts[0]}`,
+      lazy: true,
       src: `https://open.spotify.com/embed/${parts[0]}/${parts[1]}`,
       thumb: '',
       compact,
@@ -140,7 +140,7 @@ export function embedInfo(href) {
     return {
       kind: 'codepen',
       label: 'CodePen demo',
-      action: 'Load CodePen',
+      lazy: true,
       src: `https://codepen.io/${encodeURIComponent(user)}/embed/${encodeURIComponent(penId)}?default-tab=result`,
       thumb: '',
     };
@@ -152,7 +152,7 @@ export function embedInfo(href) {
     return {
       kind: 'codesandbox',
       label: 'CodeSandbox',
-      action: 'Load CodeSandbox',
+      lazy: true,
       src: `https://codesandbox.io/embed/${encodeURIComponent(sbId)}?view=preview`,
       thumb: '',
     };
@@ -163,7 +163,7 @@ export function embedInfo(href) {
     return {
       kind: 'stackblitz',
       label: 'StackBlitz',
-      action: 'Load StackBlitz',
+      lazy: true,
       src: `https://stackblitz.com/edit/${encodeURIComponent(parts[1])}?embed=1`,
       thumb: '',
     };
@@ -174,7 +174,7 @@ export function embedInfo(href) {
     return {
       kind: 'figma',
       label: 'Figma design',
-      action: 'Load Figma',
+      lazy: true,
       src: `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(href)}`,
       thumb: '',
     };
@@ -209,7 +209,7 @@ export function embedInfo(href) {
     return {
       kind: 'mastodon',
       label: `Mastodon post by ${parts[0]}`,
-      action: 'Load Mastodon post',
+      lazy: true,
       src: `${u.origin}/${parts[0]}/${parts[1]}/embed`,
       thumb: '',
     };
@@ -245,14 +245,22 @@ function embedHtml(info, href, alt, caption) {
       `</figure>\n`
     );
   }
-  const style = info.thumb ? ` style="background-image: url('${esc(info.thumb)}')"` : '';
+  const captionHtml = caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
   const compactCls = info.compact ? ' post-embed--compact' : '';
-  const kindAttr = info.kind === 'mastodon' ? ' data-embed-kind="mastodon"' : '';
+  if (info.lazy) {
+    return (
+      `<figure class="post-embed post-embed--${info.kind}${compactCls}">` +
+      `<iframe src="${esc(info.src)}" title="${esc(alt || info.label)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen${info.kind === 'mastodon' ? ' data-embed-kind="mastodon"' : ''}></iframe>` +
+      captionHtml +
+      `</figure>\n`
+    );
+  }
+  const style = info.thumb ? ` style="background-image: url('${esc(info.thumb)}')"` : '';
   return (
     `<figure class="post-embed post-embed--${info.kind}${compactCls}">` +
-    `<a class="post-embed-facade" href="${esc(href)}" data-embed-src="${esc(info.src)}" data-embed-title="${esc(alt || info.label)}"${kindAttr}${style}>` +
+    `<a class="post-embed-facade" href="${esc(href)}" data-embed-src="${esc(info.src)}" data-embed-title="${esc(alt || info.label)}"${style}>` +
     `<span class="post-embed-play">${esc(info.action || 'Load embed')}</span></a>` +
-    (caption ? `<figcaption>${esc(caption)}</figcaption>` : '') +
+    captionHtml +
     `</figure>\n`
   );
 }

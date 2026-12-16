@@ -51,6 +51,66 @@ html.vt-from-landing::view-transition-new(about-content) {
   animation: transition-fade-in 700ms ease-out 2600ms both;
 }
 
+/* Groups that exist only in the new page stack above shared ones: keep the header bar and its labels on top. */
+::view-transition-group(about-header-surface),
+::view-transition-group(about-header-border) {
+  z-index: 1;
+}
+
+::view-transition-group(obviate-title),
+::view-transition-group(about-label),
+::view-transition-group(blog-label) {
+  z-index: 2;
+}
+
+/* Phones: the default 250ms return to the landing reads as a flash, so stage it like the way in. */
+@media (max-width: 759px) {
+  html.landing-document::view-transition-group(obviate-title),
+  html.landing-document::view-transition-group(about-label),
+  html.landing-document::view-transition-group(blog-label),
+  html.landing-document::view-transition-old(obviate-title),
+  html.landing-document::view-transition-new(obviate-title),
+  html.landing-document::view-transition-old(about-label),
+  html.landing-document::view-transition-new(about-label),
+  html.landing-document::view-transition-old(blog-label),
+  html.landing-document::view-transition-new(blog-label) {
+    animation-duration: 700ms;
+    animation-delay: 200ms;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  html.landing-document::view-transition-new(landing-blog) {
+    animation: transition-fade-in 350ms ease-out 900ms both;
+  }
+
+  html.landing-document::view-transition-new(landing-verse) {
+    animation: transition-fade-in 350ms ease-out 1100ms both;
+  }
+
+  html.landing-document::view-transition-new(landing-logo) {
+    animation: transition-fade-in 450ms ease-out 1300ms both;
+  }
+}
+
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  html.landing-document::view-transition-group(obviate-title),
+  html.landing-document::view-transition-group(about-label),
+  html.landing-document::view-transition-group(blog-label),
+  html.landing-document::view-transition-old(obviate-title),
+  html.landing-document::view-transition-new(obviate-title),
+  html.landing-document::view-transition-old(about-label),
+  html.landing-document::view-transition-new(about-label),
+  html.landing-document::view-transition-old(blog-label),
+  html.landing-document::view-transition-new(blog-label),
+  html.landing-document::view-transition-new(landing-blog),
+  html.landing-document::view-transition-new(landing-verse),
+  html.landing-document::view-transition-new(landing-logo) {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
 @keyframes transition-fade-out {
   to {
     opacity: 0;
