@@ -2,9 +2,18 @@
   navigation: auto;
 }
 
+::view-transition {
+  background: var(--ink);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  display: none;
 }
 
 ::view-transition-old(landing-logo) {
@@ -97,6 +106,7 @@ html.vt-from-landing::view-transition-new(about-content) {
   }
 }
 :root {
+  color-scheme: dark;
   --ink: #020102;
   --ink-raised: #0e0c0e;
   --dither-0: #020102;
@@ -418,6 +428,7 @@ table {
 
 html {
   font-size: 16px;
+  background: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -436,7 +447,7 @@ body {
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: var(--ink);
+  background: transparent;
   font-family: "Ancizar Sans", sans-serif;
   z-index: 0;
 }
