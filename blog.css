@@ -89,7 +89,6 @@ html[data-theme="light"] .about-header-border {
   border: 1px solid var(--cream);
   background: var(--ink-raised);
   color: var(--cream);
-  font-family: var(--pixel-font);
   font-size: 0.875rem;
   text-decoration: none;
 }
@@ -105,7 +104,7 @@ html[data-theme="light"] .about-header-border {
   border-radius: 0;
   background: transparent;
   color: var(--cream);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -204,7 +203,6 @@ html[data-theme="light"] .about-header-border {
   background: transparent;
   color: var(--cream);
   font: inherit;
-  font-family: var(--pixel-font);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -677,7 +675,6 @@ html.blog-drawer-open {
   background: transparent;
   color: var(--cream);
   font: inherit;
-  font-family: var(--pixel-font);
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -1395,7 +1392,7 @@ html.blog-drawer-open {
   border-radius: 0;
   background: transparent;
   color: var(--cream);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.72rem;
   cursor: pointer;
 }
@@ -1576,7 +1573,7 @@ html[data-theme="light"] .shiki span {
   border-right: 1px solid var(--border-subtle);
   background: transparent;
   color: var(--cream-dim);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.8rem;
   cursor: pointer;
 }
@@ -1896,7 +1893,6 @@ html[data-theme="light"] .shiki span {
   align-items: center;
   gap: 0.6rem;
   color: #fdf0ea;
-  font-family: var(--pixel-font);
   font-size: 0.8125rem;
   text-align: center;
   transform: translate(-50%, -50%);
@@ -2084,7 +2080,7 @@ html[data-theme="light"] .shiki span {
   border-radius: 0;
   background: transparent;
   color: var(--cream);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -2245,7 +2241,7 @@ html[data-theme="light"] .shiki span {
   border-radius: 0;
   background: transparent;
   color: var(--cream);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.78rem;
   text-decoration: none;
   cursor: pointer;
@@ -2476,7 +2472,6 @@ html[data-theme="light"] .shiki span {
   background: var(--ink-raised);
   color: var(--cream);
   font: inherit;
-  font-family: var(--pixel-font);
   cursor: pointer;
 }
 

@@ -1095,7 +1095,6 @@ html.about-dialog-open {
   gap: 0.35rem;
   margin-top: auto;
   padding-top: 2rem;
-  font-family: var(--pixel-font);
   font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1383,7 +1382,7 @@ html.about-dialog-open {
   border: 1px solid rgba(253, 240, 234, 0.35);
   background: none;
   color: var(--cream);
-  font-family: var(--pixel-font);
+  font-family: inherit;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -1900,7 +1899,6 @@ html.about-dialog-open {
   padding: 0.7rem 1rem;
   background: var(--ink);
   color: var(--cream);
-  font-family: var(--pixel-font);
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.08em;
